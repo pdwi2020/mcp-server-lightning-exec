@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pdwi2020/mcp-server-lightning-exec",
+  "description": "Execute Python code on Lightning.ai GPU Studios (T4/L4/A10G) from any MCP client",
+  "repository": {
+    "url": "https://github.com/pdwi2020/mcp-server-lightning-exec",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcp-server-lightning-exec",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "LIGHTNING_USER_ID",
+          "description": "Lightning.ai user identifier used for API authentication",
+          "required": true
+        },
+        {
+          "name": "LIGHTNING_API_KEY",
+          "description": "Lightning.ai API key",
+          "required": true
+        },
+        {
+          "name": "LIGHTNING_TEAMSPACE",
+          "description": "Lightning teamspace for Studio operations (default: default)",
+          "required": false
+        },
+        {
+          "name": "LIGHTNING_STUDIO_NAME",
+          "description": "Studio name to create or reuse (default: mcp-exec)",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

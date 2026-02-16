@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-server-lightning-exec"
+version = "0.1.0"
+description = "MCP server for executing Python code on Lightning.ai GPU Studios (T4/L4/A10G)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Paritosh Dwivedi" }]
+keywords = ["mcp", "lightning", "gpu", "cuda", "machine-learning", "lightning-ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp[cli]>=1.6.0",
+    "lightning-sdk",
+]
+
+[project.scripts]
+mcp-server-lightning-exec = "mcp_server_lightning_exec.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server_lightning_exec"]
